@@ -1,62 +1,157 @@
-async function translateText() {
+const chatBox = document.getElementById("chat-box");
+const input = document.getElementById("user-input");
+const sendBtn = document.getElementById("send-btn");
+const clearBtn = document.getElementById("clearChat");
 
-    const text = document.getElementById("inputText").value;
-    const source = document.getElementById("sourceLang").value;
-    const target = document.getElementById("targetLang").value;
+// Add message to chat
+function addMessage(sender, message) {
 
-    if (!text.trim()) {
-        alert("Please enter text");
-        return;
+    const msg = document.createElement("div");
+    msg.className = `message ${sender}`;
+
+    const icon = sender === "user" ? "👤" : "🤖";
+    const name = sender === "user" ? "You" : "GenZenix";
+
+    msg.innerHTML = `
+        <div class="icon">${icon}</div>
+
+        <div class="text">
+            <strong>${name}</strong>
+            <p>${message}</p>
+        </div>
+    `;
+
+    chatBox.appendChild(msg);
+    chatBox.scrollTop = chatBox.scrollHeight;
+}
+
+// Typing animation
+function showTyping() {
+
+    const typing = document.createElement("div");
+
+    typing.className = "message bot";
+    typing.id = "typing";
+
+    typing.innerHTML = `
+        <div class="icon">🤖</div>
+
+        <div class="text">
+            <strong>GenZenix</strong>
+
+            <div class="typing">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    `;
+
+    chatBox.appendChild(typing);
+    chatBox.scrollTop = chatBox.scrollHeight;
+}
+
+// Remove typing animation
+function removeTyping() {
+
+    const typing = document.getElementById("typing");
+
+    if (typing) {
+        typing.remove();
     }
+}
+
+// Send message
+async function sendMessage() {
+
+    const message = input.value.trim();
+
+    if (message === "") return;
+
+    addMessage("user", message);
+
+    input.value = "";
+
+    showTyping();
 
     try {
 
-        const response = await fetch(
-            "https://deep-translate1.p.rapidapi.com/language/translate/v2",
-            {
-                method: "POST",
-                headers: {
-                    "Content-Type": "application/json",
-                    "X-RapidAPI-Key": "3fe1f3fdf4msh61284a806bd13f9p14dc22jsn13fc7ca965ab",
-                    "X-RapidAPI-Host": "deep-translate1.p.rapidapi.com"
-                },
-                body: JSON.stringify({
-                    q: text,
-                    source: source,
-                    target: target
-                })
-            }
-        );
+        const response = await fetch("/chat", {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify({
+                message: message
+            })
+
+        });
 
         const data = await response.json();
 
-        document.getElementById("translatedText").innerText =
-            data.data.translations.translatedText;
+        removeTyping();
 
-    } catch (error) {
-        console.error(error);
-        alert("Translation failed!");
+        addMessage("bot", data.reply);
+
     }
+
+    catch (error) {
+
+        removeTyping();
+
+        addMessage(
+            "bot",
+            "⚠️ Something went wrong. Please try again."
+        );
+
+        console.error(error);
+
+    }
+
 }
-function copyText() {
 
-    const translated =
-        document.getElementById("translatedText").innerText;
+// Button click
+sendBtn.addEventListener("click", sendMessage);
 
-    navigator.clipboard.writeText(translated);
+// Enter key
+input.addEventListener("keypress", function(event){
 
-    alert("Copied to clipboard!");
-}
+    if(event.key === "Enter"){
 
-function speakText() {
+        sendMessage();
 
-    const text =
-        document.getElementById("translatedText").innerText;
+    }
 
-    const speech = new SpeechSynthesisUtterance(text);
+});
 
-    speech.lang =
-        document.getElementById("targetLang").value;
+// Clear chat
+clearBtn.addEventListener("click", () => {
 
-    window.speechSynthesis.speak(speech);
-}
+    chatBox.innerHTML = `
+
+    <div class="message bot">
+
+        <div class="icon">🤖</div>
+
+        <div class="text">
+
+            <strong>GenZenix</strong>
+
+            <p>
+                Hello 👋<br><br>
+
+                I am your FAQ Assistant.
+
+                Ask me anything related to the internship.
+            </p>
+
+        </div>
+
+    </div>
+
+    `;
+
+});

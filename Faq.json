@@ -1,0 +1,82 @@
+[
+    {
+        "question": "What is CodeAlpha?",
+        "answer": "CodeAlpha is an organization that provides internships and real-world projects for students to enhance their technical skills."
+    },
+    {
+        "question": "How can I apply for an internship?",
+        "answer": "You can apply by visiting the official CodeAlpha website and filling out the internship application form."
+    },
+    {
+        "question": "Is the internship free?",
+        "answer": "Most CodeAlpha internships are free. Please check the official internship page for the latest information."
+    },
+    {
+        "question": "Will I receive a certificate?",
+        "answer": "Yes. After successfully completing all the assigned tasks, you will receive a certificate of completion."
+    },
+    {
+        "question": "How many tasks do I need to complete?",
+        "answer": "Generally, interns are required to complete all assigned tasks within the internship duration."
+    },
+    {
+        "question": "How long is the internship?",
+        "answer": "The internship duration varies depending on the program, but it is usually around one month."
+    },
+    {
+        "question": "Do I get a stipend?",
+        "answer": "Most internships are unpaid. Please refer to the internship description for stipend information."
+    },
+    {
+        "question": "Can beginners apply?",
+        "answer": "Yes. Beginners are welcome to apply as long as they are willing to learn and complete the assigned tasks."
+    },
+    {
+        "question": "What technologies are used?",
+        "answer": "Depending on the internship, technologies may include HTML, CSS, JavaScript, Python, Java, React, Node.js, AI, Machine Learning, and more."
+    },
+    {
+        "question": "How do I submit my tasks?",
+        "answer": "Tasks are usually submitted through the internship dashboard or via the instructions provided by your mentor."
+    },
+    {
+        "question": "Can I contact my mentor?",
+        "answer": "Yes. Mentors can be contacted through the official communication channels provided during the internship."
+    },
+    {
+        "question": "What if I miss the deadline?",
+        "answer": "It depends on the internship policy. Contact your mentor as soon as possible."
+    },
+    {
+        "question": "How can I contact support?",
+        "answer": "You can contact the support team through the official website or the email provided in your internship details."
+    },
+    {
+        "question": "Do I need prior experience?",
+        "answer": "No. Prior experience is not mandatory for most internship programs."
+    },
+    {
+        "question": "What programming languages are available?",
+        "answer": "Internships are available in Python, Java, C++, Web Development, Data Science, AI/ML, and many other domains."
+    },
+    {
+        "question": "What is the eligibility?",
+        "answer": "Any student or recent graduate interested in learning and building projects can apply."
+    },
+    {
+        "question": "Can I do multiple internships?",
+        "answer": "Yes, depending on the organization's policy."
+    },
+    {
+        "question": "Do I need to attend interviews?",
+        "answer": "Most internship programs do not require interviews."
+    },
+    {
+        "question": "Will I get a Letter of Recommendation?",
+        "answer": "Outstanding performers may receive a Letter of Recommendation based on their performance."
+    },
+    {
+        "question": "Where can I learn more?",
+        "answer": "Visit the official CodeAlpha website for complete internship details and announcements."
+    }
+]
